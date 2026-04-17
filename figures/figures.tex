@@ -1,0 +1,109 @@
+%% Auteur: Simon-Pierre Boucher, Université Laval, Chapitre 2 : thèse de doctorat
+
+\section{Figures}
+
+%% --- Summary Figures ---
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig1_direction_transmission.pdf}
+\caption{Direction of Volatility Transmission Between Commodity ETFs and Their Underlying Assets (iNAV). This figure summarizes the magnitude and direction of volatility spillovers across commodity types, illustrating the contrast between unidirectional transmission for precious metals and bidirectional transmission for energy commodities.}
+\label{fig:direction_transmission}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig2_jump_vs_continuous.pdf}
+\caption{Jump versus Continuous Diffusion Components of Volatility Transmission. This figure compares the relative contribution of jump and continuous components to volatility spillovers across commodity ETFs, showing that jump components universally dominate transmission with implications for hedging difficulty and tail risk.}
+\label{fig:jump_vs_continuous}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig3_frequency_effect.pdf}
+\caption{Effect of Sampling Frequency on Volatility Transmission Measurement. This figure demonstrates how transmission coefficients vary across 1-minute, 5-minute, and 30-minute sampling frequencies, revealing that high-frequency data captures transmission effects up to three times larger than lower-frequency estimates.}
+\label{fig:frequency_effect}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig4_asymmetry_heatmap.pdf}
+\caption{Heatmap of Volatility Transmission Asymmetries Across Commodities. This figure presents a cross-commodity comparison of transmission asymmetries, highlighting the systematic heterogeneity between precious metals (strongly unidirectional) and energy commodities (bidirectional with asymmetries).}
+\label{fig:asymmetry_heatmap}
+\end{figure}
+
+%% --- Realized Volatility Figures ---
+
+\begin{landscape}
+\begin{figure}[t]
+\includegraphics[width=16cm]{oil_rv.pdf}
+\centering
+\caption{Realized Volatility for Crude Oil (ETF and iNAV). Time series of realized variance for USO ETF and its indicative Net Asset Value across multiple sampling frequencies, showing bidirectional co-movement with synchronized peaks during stress periods such as the 2014--2016 oil price collapse and the 2020 COVID-19 pandemic.}
+\label{fig:rv_uso}
+\end{figure}
+\end{landscape}
+
+\begin{landscape}
+\begin{figure}[t]
+\includegraphics[width=16cm]{gold_rv.pdf}
+\centering
+\caption{Realized Volatility for Gold (ETF and iNAV). Time series of realized variance for GLD ETF and its indicative Net Asset Value, illustrating highly synchronized volatility behavior with iNAV volatility consistently preceding ETF volatility during major spike periods, consistent with unidirectional transmission from underlying to ETF.}
+\label{fig:rv_gld}
+\end{figure}
+\end{landscape}
+
+\begin{landscape}
+\begin{figure}[t]
+\includegraphics[width=16cm]{silver_rv.pdf}
+\centering
+\caption{Realized Volatility for Silver (ETF and iNAV). Time series of realized variance for SLV ETF and its indicative Net Asset Value, showing patterns similar to gold but with more complex dynamics reflecting silver's dual role as industrial commodity and precious metal.}
+\label{fig:rv_slv}
+\end{figure}
+\end{landscape}
+
+\begin{landscape}
+\begin{figure}[t]
+\includegraphics[width=16cm]{gas_rv.pdf}
+\centering
+\caption{Realized Volatility for Natural Gas (ETF and iNAV). Time series of realized variance for UNG ETF and its indicative Net Asset Value, exhibiting the most complex volatility patterns with frequent divergences between ETF and iNAV volatility reflecting structural complexities of natural gas markets including storage limitations and pipeline capacity constraints.}
+\label{fig:rv_ung}
+\end{figure}
+\end{landscape}
+
+%% --- Impulse Response Function Figures ---
+
+\begin{landscape}
+\begin{figure}[t]
+\includegraphics[width=16cm]{oil__uso_cl__irf.pdf}
+\centering
+\caption{Impulse Response Functions (IRF) for USO ETF and Crude Oil (CL) iNAV Volatility. Bayesian VAR impulse responses showing fast shock absorption with systematic asymmetry: iNAV shocks cause large and persistent responses in ETF volatility while ETF shocks generate smaller and more transitory effects on iNAV, validating bidirectional but asymmetric transmission in crude oil markets.}
+\label{fig:irf1}
+\end{figure}
+\end{landscape}
+
+\begin{landscape}
+\begin{figure}[t]
+\includegraphics[width=16cm]{gold__gld_gc__irf.pdf}
+\centering
+\caption{Impulse Response Functions (IRF) for GLD ETF and Gold (GC) iNAV Volatility. Bayesian VAR impulse responses exhibiting the most pronounced asymmetries: iNAV shocks create large and persistent responses in ETF volatility that decay smoothly, while ETF shocks generate negligible responses in iNAV, providing strong dynamic evidence for unidirectional transmission in gold markets.}
+\label{fig:irf2}
+\end{figure}
+\end{landscape}
+
+\begin{landscape}
+\begin{figure}[t]
+\includegraphics[width=16cm]{silver__slv_si__irf.pdf}
+\centering
+\caption{Impulse Response Functions (IRF) for SLV ETF and Silver (SI) iNAV Volatility. Bayesian VAR impulse responses preserving the gold market's asymmetric structure but with qualitatively richer adjustment dynamics and greater variability, reflecting silver's dual function as both an industrial and a precious metal.}
+\label{fig:irf3}
+\end{figure}
+\end{landscape}
+
+\begin{landscape}
+\begin{figure}[t]
+\includegraphics[width=16cm]{gas__ung_ng__irf.pdf}
+\centering
+\caption{Impulse Response Functions (IRF) for UNG ETF and Natural Gas (NG) iNAV Volatility. Bayesian VAR impulse responses exhibiting the most elaborate structures with large responses in both directions, delayed peaks, and periodic behavior, substantiating bidirectional transmission involving numerous channels and horizons in natural gas markets.}
+\label{fig:irf4}
+\end{figure}
+\end{landscape}

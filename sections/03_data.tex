@@ -1,0 +1,137 @@
+%% Auteur: Simon-Pierre Boucher, Université Laval, Chapitre 2 : thèse de doctorat
+
+\section{Data and Sample Construction} \label{sec:data}
+
+This section describes our comprehensive dataset construction methodology, sample selection criteria, and the econometric challenges addressed in building high-frequency indicative Net Asset Value (iNAV) series for commodity ETFs. Our approach represents a significant methodological advance over existing studies by constructing minute-by-minute iNAV estimates that enable precise measurement of arbitrage relationships and volatility transmission mechanisms across multiple sampling frequencies.
+
+\subsection{Sample Selection and Data Sources}
+
+Our study centers on four large sector-commodity ETFs that collectively manage assets in excess of \$15 billion and grant wide exposure across various sectors of commodities. We select the sample according to some selection criteria predetermined to ensure strong empirical testing with the aim to preserve representativeness across the type of commodities.
+
+We select ETFs with high market capitalization and high-volume trading for the purpose of high-frequency analysis to ensure adequate liquidity. All the selected ETFs are among the top-five in their respective categories by assets under management during the sample period. Second, we must ensure the availability of data throughout the full sample period from the commencement on January 1, 2010, to the conclusion on January 1, 2023. We begin our sample in 2010 for several important reasons. First, by 2010, the selected commodity ETFs had achieved sufficient market maturity and trading volume to ensure reliable high-frequency data quality and meaningful arbitrage activity. The major commodity ETFs in our sample (GLD, SLV, USO, UNG) were launched between 2004-2007, and by 2010 had established stable market-making infrastructure and authorized participant networks essential for effective arbitrage mechanisms. Second, starting in 2010 avoids the extreme market disruption period of the 2008-2009 financial crisis, during which liquidity conditions and market microstructure were fundamentally different from normal operating conditions, potentially generating unrepresentative volatility transmission patterns. Third, high-quality tick-by-tick data with precise timestamps and comprehensive coverage became consistently available across all our selected ETFs and their underlying assets starting in 2010, ensuring data quality necessary for high-frequency volatility measurement. This 13-year period encompasses numerous market regimes including the 2010-2012 European sovereign debt crisis, the 2014-2016 collapse in the price of commodities, the 2020 COVID-19 pandemic, and the 2021-2022 inflation spike, providing full coverage across different volatility conditions while maintaining data consistency and market structure stability.
+
+Third, we select ETFs with different underlying construction so that volatility transmission becomes a function of the tracking mechanism. We select both physically-backed ETFs (GLD, SLV) and futures-backed ETFs (USO, UNG), such that the effects of different tracking mechanisms on the price behavior may be investigated. This distinction is economically important because the two structures create fundamentally different arbitrage mechanisms and volatility transmission channels. Physically-backed ETFs hold the actual commodity in secure storage facilities—GLD holds gold bars in vaults, while SLV holds physical silver. Authorized participants create new ETF shares by delivering physical metal to the fund, and redeem shares by receiving physical metal. This structure creates several unique features: (1) arbitrage requires physical delivery logistics including transportation, insurance, and storage costs; (2) the NAV directly reflects spot metal prices in London markets (LBMA); (3) there are no rollover costs or contango effects since no futures positions are involved; and (4) arbitrage is potentially slower due to physical settlement requirements, which may affect the speed and direction of volatility transmission. In contrast, futures-backed ETFs like USO and UNG do not hold physical commodities but instead hold portfolios of futures contracts. These ETFs must continuously "roll" expiring futures contracts into new contracts to maintain exposure, creating several distinctive features: (1) arbitrage operates through futures markets rather than physical delivery; (2) tracking errors arise from contango (when longer-dated futures trade at premiums) or backwardation (when they trade at discounts); (3) roll costs can be substantial, particularly for natural gas which exhibits severe contango; (4) the NAV reflects futures prices rather than spot prices; and (5) arbitrage may be faster since futures settlement is electronic rather than physical. These structural differences have important implications for our volatility transmission analysis: we expect physically-backed ETFs to exhibit different transmission patterns than futures-backed ETFs because arbitrage mechanisms operate through distinct channels with different frictions, transaction costs, and time lags. Finally, we select single-commodity ETFs rather than broad-based commodity indices so as to avoid the complication emanating due to the cross-commodity correlations.
+
+Our major data source is the Bloomberg Terminal, which offers full tick-by-tick price data for the ETFs as well as the underlying assets. Bloomberg institutional data offers the trade price, bid-ask quotes, volume with millisecond timestamp, which facilitates precise high-frequency price relationship measures. We also add futures price data on the underlying assets on the Chicago Mercantile Exchange (CME) and the London Bullion Market Association (LBMA).
+
+
+The \textbf{SPDR Gold Trust (GLD)} serves as our representative precious metals ETF, tracking the price of gold bullion held in trust. GLD is the world's largest gold ETF with over \$50 billion in assets under management and daily trading volume exceeding \$1 billion. The fund holds physical gold bars stored in secure vaults, making it a direct proxy for gold price movements. This physical backing structure minimizes tracking error but creates unique arbitrage dynamics due to the costs and complexities of physical gold delivery.
+
+The \textbf{iShares Silver Trust (SLV)} provides exposure to silver price movements through physical silver holdings. SLV represents the largest silver ETF globally, with assets exceeding \$10 billion and average daily trading volume of approximately \$500 million. Like GLD, SLV's physical backing structure creates specific arbitrage mechanisms that differ from futures-based alternatives. Silver's dual role as both an industrial metal and store of value creates unique supply and demand dynamics that may generate distinctive volatility patterns.
+
+The \textbf{United States Oil Fund (USO)} tracks West Texas Intermediate (WTI) crude oil prices through futures contracts rather than physical holdings. USO pioneered the commodity ETF structure and remains the largest oil-focused ETF with over \$3 billion in assets. The fund's futures-based structure requires continuous rolling of expiring contracts, creating tracking errors related to contango and backwardation effects \citep{todorov2021etf}. These mechanical trading requirements generate systematic volatility patterns that provide insights into derivative-based ETF dynamics.
+
+The \textbf{United States Natural Gas Fund (UNG)} replicates natural gas price exposure through Henry Hub natural gas futures contracts. UNG represents the primary vehicle for natural gas investment, with assets exceeding \$1 billion despite significant tracking challenges. Natural gas markets exhibit extreme seasonality and storage constraints that create unique volatility patterns, making UNG an ideal case study for examining how fundamental market characteristics affect ETF pricing dynamics.
+
+\subsection{High-Frequency Data Construction and Cleaning}
+
+High-frequency financial data needs to be thoroughly filtered and cleaned to eliminate microstructure noise and achieve statistical validity. We filter according to standard procedures found in the literature but deal with particular issues raised by ETF market structure \citep{barndorff2009realized}.
+We start with tick-by-tick raw data on Bloomberg with all quotes and all trades through regular U.S. market hours (9:30 AM-4:00 PM EST). Our raw data has over 50 million individual price observations on all the ETFs and on all the underlying assets. We apply numerous filters for quality data assurance as well as for uniformity.
+
+We subsequently filter out blatant outliers using the \citet{brownlees2014practical} method, eliminating observations that lie farther away than 10 standard deviations from the rolling 20-minute median price. This filter eliminates roughly 0.03\% of observations, which are largely blatant data errors or extreme outliers that would distort volatility measurements.
+
+Second, we also use the duration-based filter method by \citet{hansen2005realized} to deal with non-regular trading activities. We exclude the observations with the interval between neighboring trades larger than 30 minutes for the reason that these long intervals often mean market closures or technical issues. This filter represents less than 0.1\% observations but provides temporal coherence for our high-frequency data.
+
+Third, the \citet{lee1991inferring} algorithm distinguishes between seller-and buyer-initiated trades so that the impact of order flow on price may subsequently be analyzed. Although not applied directly to volatility calculation, the obtained classification provides insightful information on the microstructure forces driving ETF price dynamics.
+
+We next create synchronised price series sampled at many frequencies: 1-minute, 5-minute, and 30-minute sampling rates. Following \citet{andersen2001distribution}, to synchronise the timestamp across the heterogenous instruments, we perform previous-tick interpolation so the volatility calculations pick up contemporaneous price relations.
+
+Our final cleaned data set has approximately 45 million price observations for all frequencies for all instruments. Loss caused by cleaning procedures is minimal and is concentrated in the least traded periods, so data quality issues are not dictating the results.
+
+\subsection{Indicative Net Asset Value (iNAV) Construction}
+
+The construction of high-frequency indicative Net Asset Value (iNAV) series represents a major methodological contribution of our study and is essential for our volatility transmission analysis. Net Asset Value is only released to the public at the end of each trading day by ETF sponsors, reflecting the closing prices of underlying assets and fund holdings. Since our study uses intraday high-frequency data to examine minute-by-minute volatility dynamics, we need to have NAV estimates at correspondingly high frequencies throughout the trading day. Although there is no official intraday NAV available, we construct it here, referred to as indicative NAV (iNAV), which provides real-time estimates of the ETF's fundamental value based on current underlying asset prices. This methodological innovation is critical for several reasons. First, it enables us to measure arbitrage relationships and volatility transmission at the intraday frequency where arbitrage mechanisms actually operate—authorized participants make creation/redemption decisions based on real-time price discrepancies between ETF prices and their fundamental values, not based on end-of-day NAV. Second, iNAV construction allows us to distinguish between ETF price volatility that reflects changes in underlying asset values (fundamental volatility) versus ETF-specific volatility that may arise from liquidity shocks, market maker inventory effects, or temporary arbitrage breakdowns (non-fundamental volatility). Third, by comparing our constructed iNAV with end-of-day official NAV, we can validate the accuracy of our methodology and confirm that our high-frequency estimates reliably capture the intrinsic value dynamics of the ETF. We demonstrate below that our iNAV estimates match end-of-day NAV with correlations exceeding 0.999 and mean absolute deviations under 5 basis points, confirming that our methodology is reliable and that our intraday volatility analysis captures genuine economic relationships. While end-of-day NAV calculations are straightforward, computing meaningful intraday NAV estimates requires sophisticated modeling of underlying asset pricing, currency effects, and operational complexities.
+
+For physically-backed ETFs (GLD and SLV), iNAV construction follows the composition-based approach:
+
+\begin{equation}
+\text{iNAV}_{t} = \frac{1}{N_t} \left[ \text{Cash}_t + \sum_{i} \left( P_{it} \cdot f_{it} \cdot q_{it} \cdot c_{it} \right) \right]
+\end{equation}
+
+where $\text{iNAV}_t$ represents the indicative NAV at time $t$, $N_t$ is the number of outstanding ETF shares, $\text{Cash}_t$ represents the fund's cash holdings, $P_{it}$ is the price of underlying asset $i$ in local currency, $f_{it}$ is the currency conversion factor, $q_{it}$ is the quantity of asset $i$ held by the fund, and $c_{it}$ represents adjustment factors for accrued interest, dividends, or other cash flows.
+
+For GLD, we use London Bullion Market Association (LBMA) gold prices converted to U.S. dollars using real-time foreign exchange rates. The fund's physical gold holdings are updated daily based on creation and redemption activity, while intraday changes reflect only price movements. For SLV, we employ similar methodology using LBMA silver prices and daily holdings updates.
+
+For futures-based ETFs (USO and UNG), iNAV construction follows a more complex futures position model:
+
+\begin{equation}
+\text{iNAV}_{t} = \frac{1}{N_t} \left[ \text{Cash}_t + \sum_{j} \left( F_{jt} \cdot cc_{jt} \cdot q_{jt} \cdot m_{jt} \right) \right] \cdot FX_t
+\end{equation}
+
+where $F_{jt}$ represents the price of futures contract $j$ at time $t$, $cc_{jt}$ is the contract conversion factor, $q_{jt}$ is the number of contracts held, $m_{jt}$ is the contract multiplier, and $FX_t$ accounts for any currency conversion requirements.
+
+For USO, actual-time New York Mercantile Exchange (NYMEX) WTI crude oil futures market prices are used, generally considering the closest-month contract but taking the fund's actual contract positions into consideration. The portfolio of the fund varies as a result of monthly rolling on the contracts, an event simulated using the published rolling calendar by the fund as well as historical behavior.
+
+For UNG, NYMEX Henry Hub natural gas futures are utilized with specific consideration for the highly sophisticated contract constitution of the fund. Natural gas futures are greatly fluctuant and seasonal in nature, so the interrelationship among the disparate contract months has to be clearly defined.
+
+One major challenge in iNAV construction is addressing the timing disparity between the trading hours of ETFs and the market hours of the underlying assets. Whereas U.S. ETFs trade between 9:30 AM EST to 4:00 PM EST, the markets for the underlying commodities have varying schedules. Gold and silver are traded close to 24 hours via the markets in London and Asia, but oil futures and natural gas futures markets have designated trading sessions.
+
+We address this issue by following the methodology of \citet{krehbiel2019real} using price discovery weights to aggregate information across different sessions in markets. If the underlying markets are closed, we obtain the most recent available adjusted prices for any relevant carry costs or warehouse issues. Over overnight sessions, we aggregate information from foreign markets where relevant.
+
+In order to verify our construction method for the iNAV, we compare our calculations with publicly released end-of-day NAV values released by the fund sponsors. Our iNAV calculations demonstrate correlation coefficients over 0.999 with official calculations of the NAV, with mean absolute deviations less than 5 basis points. These verification tests verify the validity of our construction method and lend credence to the validity of our high-frequency volatility analysis.
+
+\subsection{Realized Variance Construction and Jump Detection}
+
+Following the established literature on realized volatility measurement, we construct realized variance (RV) estimates using the sum of squared intraday returns \citep{andersen2001distribution}. For each asset $i$ and day $t$, realized variance is calculated as:
+
+\begin{equation}
+RV_{i,t} = \sum_{j=1}^{M} r_{i,t,j}^2
+\end{equation}
+
+where $r_{i,t,j}$ represents the $j$-th intraday return on day $t$ and $M$ is the number of intraday observations. We construct realized variance measures at three sampling frequencies: 1-minute (M=390), 5-minute (M=78), and 30-minute (M=13) intervals.
+
+The choice of sampling frequency represents an inherent trade-off between microstructure bias and statistical efficacy \citep{hansen2005realized}. High sampling frequencies provide volatility measures that are increasingly precise but increasingly contaminated by bid-ask bounce and other microstructure effects. We employ several frequencies in order to verify the robustness of the obtained results for volatility transmission for different horizons throughout time.
+
+To separate continuous price movements from discrete jumps, we employ the bipower variation methodology of \citet{barndorff2004power}. Realized bipower variation is calculated as:
+
+\begin{equation}
+BV_{i,t} = \mu_1^{-2} \sum_{j=2}^{M} |r_{i,t,j}| \cdot |r_{i,t,j-1}|
+\end{equation}
+
+where $\mu_1 = \sqrt{2/\pi} \approx 0.798$ is a scaling constant. Under the null hypothesis of no jumps, bipower variation provides a consistent estimator of integrated variance that is robust to the presence of jumps in the price process.
+
+We identify significant jumps using the test statistic of \citet{huang2005using}:
+
+\begin{equation}
+J_{i,t} = \max(RV_{i,t} - BV_{i,t}, 0)
+\end{equation}
+
+The jump component $J_{i,t}$ captures the contribution of discontinuous price movements to total daily variance, while the continuous component $C_{i,t} = RV_{i,t} - J_{i,t}$ reflects smooth price evolution.
+
+Jump detection plays a crucial role in our analysis because jumps may transmit differently across markets than continuous volatility. For example, jumps in underlying commodity prices due to supply disruptions or geopolitical events may generate immediate jumps in ETF prices through arbitrage mechanisms, while continuous volatility may exhibit more gradual transmission patterns.
+
+\subsection{Descriptive Statistics and Stylized Facts}
+
+Tables \ref{tab:desc_stats_5min}, \ref{tab:desc_stats_1min}, and \ref{tab:desc_stats_30min} present comprehensive descriptive statistics for our realized variance, bipower variation, and jump components across all three sampling frequencies. These statistics reveal several important stylized facts about commodity ETF volatility dynamics.
+
+First, realised variance is very heterogeneous across commodities as well as across the ETFs and their respective iNAVs. Crude oil (USO) is the most volatile on average, with the 5-minute realised variance averaging 0.081\% for the iNAV and 0.066\% for the ETF. This is an indication of an asymmetry where the underlying commodity is riskier than the ETF, as expected given the dampening effect of arbitrage mechanisms and market making in the ETF market.
+
+Second, natural gas (UNG) demonstrates the highest volatility extremes, with daily realized variance on the order of greater than 6\% for both ETF as well as iNAV. Such high values indicate the structural features of natural gas markets, such as seasonal demand behavior, storage bottlenecks, as well supply disruptions due to weather. That ETF volatility for natural gas is similar to iNAV volatility indicates somewhat less arbitrage efficacy to smooth volatility for the particular commodity.
+
+Third, the precious metals ETFs (GLD and SLV) register lower volatility but have intriguing asymmetries between ETF and iNAV series. Gold registers greater ETF volatility relative to iNAV volatility on average but with certain extreme outliers for ETF volatility (maximum over 78\%). These series most likely mirror the operational challenges for authorized participant arbitrage in physical markets for gold where settlement and delivery issues arguably suppress arbitrage efficacy.
+
+The jump dynamics exhibit systematic variation between commodities as well as market structures. Crude oil exhibits high jump activity in the ETF as well as the iNAV series, with jumps contributing roughly 15-20\% of total variability on average. This phenomenon is in line with the responsiveness of oil markets to geopolitical shocks and supply disruptions that create discrete price jumps.
+
+On the other hand, the jump components for the precious metals are rather smaller, indicating that the price of gold and silver moves rather smoothly. There also exist the extreme outliers in ETF jump components, indicating that the ETF markets sometimes face technical disruptions or liquidity shocks that cause artificial jump activities.
+
+Cross-comparison of the results across the sampling frequencies identifies the typical behavior in which the mean volatility reduces but the highest volatility increases with the increase in the sampling frequency. This identifies the optimal balance between the recovery of extra price variability (high frequency) and reduced microstructure noise (low frequency). Our major results hold up across varying sampling frequencies, hence adding confidence in the robustness in the results on volatility transmissions.
+
+Figures \ref{fig:rv_uso}, \ref{fig:rv_gld}, \ref{fig:rv_slv}, and \ref{fig:rv_ung} present time series plots of realized variance for each commodity across all three sampling frequencies. These plots reveal several important temporal patterns in volatility dynamics.
+
+The series exhibit strong clustering behavior, whereby periods of high volatility are followed by low volatility. This clustering is particularly pronounced during periods of crisis, for example, the 2014-2016 oil price collapse (which appears on USO), the 2016 EU-Britain vote on leaving the EU (which appears on the precious metals), and the 2020 COVID-19 outbreak (which appears on all commodities).
+
+Volatility synchronization between iNAV and ETF fluctuates across commodities as well as across horizons. Precious metals exhibit high mean volatility synchronization with ETF and iNAV following one another tightly. Energy commodities exhibit complicated behavior with phases of close synchronization after phases where they diverge.
+
+Such time series behavior evokes our econometric analysis on volatility transmission mechanisms. Since the relationships between ETF-iNAV are time varying, relying on plain correlation analysis would neglect crucial dynamic properties for which sophisticated modeling approaches are required.
+
+
+
+In an effort to ensure the soundness of the empirical results, comprehensive data quality checks and robustness tests are conducted. These are elicited to address potential concerns over data errors, structural breaks, and sampling behavior that would undermine the volatility transmission estimates.
+
+First, for our key variables, we check the time series behavior through augmented Dickey-Fuller tests for the presence of unit roots. All series for realized variance are highly stationary in levels, thereby ruling out spurious regression for our future analysis. Our log-transformed series for realized variance are somewhat differently persistently but also stationary, validating the application of the HAR and the BVAR modeling approaches.
+
+Second, we also verify structural breaks in our volatility series using the \citet{bai2003computation} approach. We observe the occurrence of numerous large break points for crucial market shocks, including the 2014 oil price collapse, the 2016 Brexit referendum, and the COVID-19 pandemic during 2020. Our primary volatility transmission relationships, however, are robust across these alternative regimes, suggesting that the findings are identifying universal market mechanisms instead of period-specific effects.
+
+Third, we test for robustness to alternative data construction choices. We re-estimate our key models with alternative sampling frequencies, alternative filters for outliers, and alternative interpolations for missing values. Our key results persist across these alternative specifications, lending confidence to the validity of the key results. Last but not least, we also compare our constructed iNAV series with alternative NAV proxies when available. We compare, for instance, our GLD iNAV predictions with the NYSE-issued SPDR Gold Shares indicative optimized portfolio value (IOPV). Our predictions register correlation coefficients above 0.995 with the official calculations of the IOPV, validating the robustness of our construction methodology. Such quality checking procedures are strong evidence for validity and robustness for our data set. Coupled with institutional-quality raw data, meticulous cleaning procedures, and advanced validation checks, empirical results unveil genuine market phenomena instead of data artifacts or methodological biases.
+
+Our data set construction has several advantages over the existing literature on ETF volatility dynamics. By far the most existing literature employs daily data, which may omit principal high-frequency transmission channels \citep{ben2018etfs, israeli2017etf}. Our data set construction for minute-by-minute price series captures volatility dynamics that impact numerous shorter horizons than was previously investigated. In addition, most current research has utilized end-of-day calculations for NAV, which potentially doesn't capture intraday arbitrage relations \citep{petajisto2017inefficiencies}. Our high-frequency construction for iNAV series allows the accurate quantitation for price relations in real-time as well as arbitrage potential. The scope of our analysis also extends further than most existing studies. Whereas existing studies often are single-ETF or limited-time-period studies, our full data set spanning 13 years across many categories of commodities provides systematic comparison between heterogeneities across sections in volatility transmission mechanisms. Methodological refinement of procedures for the construction of data also offers an advancement over the literature. Our cleaning, validation, and robustness checking procedures for data ensure that the results reveal true economic phenomenon rather than data quality issues or methodological artifacts. Such data construction and methodological advances allow us to yield new insights on the intrinsic mechanisms driving volatility transmission across commodity ETF markets. Empirical results emanating thereby add to the scholarly insights on ETF market behavior as also to the pressing problems confronting investors, market makers, and regulators across these high-velocity markets.
